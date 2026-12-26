@@ -4,6 +4,7 @@ import { NavLink, Outlet, useLocation } from "react-router";
 import { toApiError, type ApiError } from "../api/errors";
 import { useAuth, useUser } from "../auth/context";
 import { ErrorAlert } from "./Alert";
+import { BrandMark } from "./Brand";
 import { Button } from "./Button";
 
 type NavItem = [to: string, label: string];
@@ -80,7 +81,8 @@ export function Shell() {
       </a>
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-[100rem] items-center gap-2 px-4 py-2">
-          <NavLink to="/" className="mr-auto flex min-h-12 items-center text-xl font-bold text-primary">
+          <NavLink to="/" className="mr-auto flex min-h-12 items-center gap-2 text-xl font-bold">
+            <BrandMark />
             KaamSathi operations
           </NavLink>
           <Button

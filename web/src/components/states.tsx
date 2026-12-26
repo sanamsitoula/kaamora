@@ -7,7 +7,7 @@ import { Button } from "./Button";
 /** Tall enough that the content replacing it does not push the page around. */
 export function Loading({ label = "Loading" }: { label?: string }) {
   return (
-    <p role="status" className="min-h-64 text-ink-muted">
+    <p role="status" className="min-h-64 opacity-80">
       {label}…
     </p>
   );
@@ -24,7 +24,7 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
 
 export function ErrorState({ error, onRetry }: { error: ApiError; onRetry: () => void }) {
   return (
-    <div role="alert" className="grid justify-items-start gap-3 rounded-ticket border-2 border-danger bg-surface p-4">
+    <div role="alert" className="grid justify-items-start gap-3 rounded-ticket border-2 border-danger bg-surface p-4 text-ink">
       <p>{error.message}</p>
       <Button variant="secondary" onClick={onRetry}>
         Try again
@@ -37,7 +37,7 @@ export function ErrorState({ error, onRetry }: { error: ApiError; onRetry: () =>
 export function StaleNotice({ query }: { query: UseQueryResult }) {
   if (!query.isError) return null;
   return (
-    <div role="alert" className="grid justify-items-start gap-3 rounded-ticket border-2 border-danger bg-surface p-4">
+    <div role="alert" className="grid justify-items-start gap-3 rounded-ticket border-2 border-danger bg-surface p-4 text-ink">
       <p>
         <strong>Could not refresh. This may be out of date.</strong> {query.error.message}
       </p>

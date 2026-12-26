@@ -5,7 +5,7 @@ export function NotFound() {
   return (
     <Page title="Page not found" intro="The link may be old, or the page may have moved.">
       <div>
-        <LinkButton to="/">Go to your home page</LinkButton>
+        <LinkButton to="/">Go to the home page</LinkButton>
       </div>
     </Page>
   );

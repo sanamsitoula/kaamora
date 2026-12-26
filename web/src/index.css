@@ -47,6 +47,9 @@
   --color-info: var(--ks-info);
   --color-danger: var(--ks-danger);
   --color-on-danger: var(--ks-on-danger);
+  /* The brand green for full-width bands. The same in light and dark. */
+  --color-brand: #0b4a38;
+  --color-on-brand: #ffffff;
   --radius-ticket: 10px;
   --radius-button: 8px;
 }
@@ -72,6 +75,16 @@
     outline-offset: 2px;
   }
 
+  /* Blue does not show on the coloured bands. The ring follows the band, not the control's own
+     text colour. Paper lying on a band keeps the usual ring. */
+  .bg-brand :focus-visible:not(.bg-surface *) {
+    outline-color: var(--color-on-brand);
+  }
+
+  .bg-marigold :focus-visible:not(.bg-surface *) {
+    outline-color: var(--color-on-marigold);
+  }
+
   button:not(:disabled) {
     cursor: pointer;
   }
@@ -79,6 +92,11 @@
   dialog::backdrop {
     background: rgb(16 21 19 / 0.6);
   }
+}
+
+/* The lower edge of paper that was torn along small teeth. */
+@utility torn {
+  mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50% / 14px 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

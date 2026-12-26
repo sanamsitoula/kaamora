@@ -4,7 +4,7 @@ import { Navigate, Outlet, useLocation } from "react-router";
 import type { SelfServiceRole } from "../api/types";
 import { Button } from "../components/Button";
 import { useAuth, useUser } from "./context";
-import { homeFor } from "./home";
+import { homeFor, signInPathFor } from "./home";
 
 function CentredMessage({ children }: { children: ReactNode }) {
   return <main className="mx-auto grid max-w-lg justify-items-start gap-4 p-6 pt-24">{children}</main>;
@@ -32,7 +32,7 @@ export function RequireSession() {
     );
   }
   if (state.status === "anonymous") {
-    return <Navigate to="/sign-in" replace state={state.isDeliberate ? null : { from: location.pathname }} />;
+    return <Navigate to={signInPathFor(location.pathname)} replace state={state.isDeliberate ? null : { from: location.pathname }} />;
   }
   return <Outlet />;
 }

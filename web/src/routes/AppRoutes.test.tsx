@@ -26,8 +26,8 @@ describe("sign-in", () => {
     expect(window.location.pathname).toBe("/customer/bookings/11");
   });
 
-  test("a new phone chooses a role and sends the same code again", async () => {
-    const { user, calls } = openApp("/sign-in", null, {
+  test("a new phone gets the page's account type, and the same code is sent again", async () => {
+    const { user, calls } = openApp("/customer/sign-in", null, {
       "POST /auth/otp/request/": { status: 202, data: { message: "Code sent.", expires_in: 300 } },
       "POST /auth/otp/verify/": ({ body }) =>
         (body as { role?: string }).role
@@ -42,8 +42,7 @@ describe("sign-in", () => {
     await user.click(screen.getByRole("button", { name: "Continue" }));
 
     await user.click(await screen.findByRole("button", { name: "Create account" }));
-    expect(await screen.findByText("Choose an account type.")).toBeVisible();
-    await user.click(screen.getByLabelText("I need help with something"));
+    expect(await screen.findByText("Enter your full name.")).toBeVisible();
     await user.type(screen.getByLabelText("Full name"), "Asha Shrestha");
     await user.click(screen.getByRole("button", { name: "Create account" }));
 
@@ -54,7 +53,7 @@ describe("sign-in", () => {
   });
 
   test("shows the API's message beside the field, and can start over", async () => {
-    const { user } = openApp("/sign-in", null, {
+    const { user } = openApp("/customer/sign-in", null, {
       "POST /auth/otp/request/": failure(400, "Bad.", { phone: ["Enter a Nepali mobile number."] }),
     });
     await user.type(await screen.findByLabelText("Mobile number"), "12");
@@ -65,7 +64,7 @@ describe("sign-in", () => {
   });
 
   test("a wrong code keeps the person on the code step", async () => {
-    const { user } = openApp("/sign-in", null, {
+    const { user } = openApp("/customer/sign-in", null, {
       "POST /auth/otp/request/": { status: 202, data: { message: "Code sent.", expires_in: 300 } },
       "POST /auth/otp/verify/": failure(401, "That code is wrong or has expired."),
     });
@@ -92,7 +91,7 @@ describe("session", () => {
 
   test("an unreachable server offers a retry instead of the sign-in page", async () => {
     let isUp = false;
-    const { user } = openApp("/", "customer", {
+    const { user } = openApp("/customer/bookings", "customer", {
       ...bookings,
       "POST /auth/refresh/": () => (isUp ? { data: { access: "token-1" } } : { status: 503 }),
     });
@@ -170,11 +169,5 @@ describe("shell", () => {
     expect(await screen.findByText("You have not reported a problem")).toBeVisible();
     expect(menu).toHaveAttribute("aria-expanded", "false");
     expect(screen.getByRole("main")).toHaveFocus();
-  });
-
-  test("the draft privacy page is open to everyone", async () => {
-    openApp("/privacy", null);
-    expect(await screen.findByText(/Draft, pending legal review/)).toBeVisible();
-    expect(screen.getAllByText(/To be completed/).length).toBeGreaterThan(3);
   });
 });

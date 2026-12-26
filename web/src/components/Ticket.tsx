@@ -14,7 +14,7 @@ interface TicketProps {
   /** Past or cancelled work loses the marigold stub. */
   isUpcoming: boolean;
   money?: string | undefined;
-  headingLevel?: "h1" | "h2" | "h3";
+  headingLevel?: "h1" | "h2" | "h3" | "p";
   children?: ReactNode;
 }
 

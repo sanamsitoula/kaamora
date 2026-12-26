@@ -1,4 +1,4 @@
-import { useQueryClient } from "@tanstack/react-query";
+import { type QueryClient, useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -13,6 +13,15 @@ import { request } from "../api/request";
 import type { Session, User } from "../api/types";
 import { AuthContext, type AuthState } from "./context";
 
+/**
+ * Drops everything that belongs to a person. The public catalog stays: removing a
+ * request that a public page is waiting for would leave that page loading for ever.
+ */
+function forgetPersonalData(queries: QueryClient) {
+  queries.removeQueries({ predicate: ({ queryKey }) => !String(queryKey[0]).startsWith("/catalog/") });
+  queries.getMutationCache().clear();
+}
+
 type TabMessage = "signed-in" | "signed-out";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -26,7 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     (isDeliberate: boolean) => {
       change.current += 1;
       setAccessToken(null);
-      queries.clear();
+      forgetPersonalData(queries);
       setState({ status: "anonymous", isDeliberate });
     },
     [queries],
@@ -80,7 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const session = await withCrossTabLock(async () => {
         const started = await authenticate();
         change.current += 1;
-        queries.clear();
+        forgetPersonalData(queries);
         setAccessToken(started.access);
         return started;
       });

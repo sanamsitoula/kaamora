@@ -1,15 +1,6 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router";
-
 import { Alert } from "../../components/Alert";
 import { Page, Section } from "../../components/layout";
-
-/** Something only the company or its lawyer can supply. */
-function Blank({ children }: { children: ReactNode }) {
-  return (
-    <mark className="rounded bg-marigold px-1 font-semibold text-on-marigold">[To be completed: {children}]</mark>
-  );
-}
+import { Blank, Contact, Document } from "./parts";
 
 const COLLECTED: [what: string, why: string][] = [
   ["Mobile number", "To sign you in with a code, and so the two people in a confirmed booking can reach each other."],
@@ -17,7 +8,7 @@ const COLLECTED: [what: string, why: string][] = [
   ["Addresses, areas and notes", "To tell the student where the work is and what is needed."],
   ["Date of birth, college, skills and free hours (students)", "To check that a student is an adult where the work needs it, and to offer suitable work."],
   ["Identity documents, such as citizenship certificate, student ID card or photo (students)", "To verify who you are before you take work."],
-  ["Business name, registration number and documents (businesses)", "To verify a business before it can post work."],
+  ["Business name, registration number and documents, such as a registration or PAN certificate (businesses)", "To verify a business before it can post work."],
   ["Bookings, shifts, applications, check-in and check-out times", "To run the service and work out pay."],
   ["Payment and payout records", "To show what was paid, by which method and with which reference. We do not store card numbers."],
   ["Ratings, comments and problem reports", "To show how work went and to settle disputes."],
@@ -25,7 +16,7 @@ const COLLECTED: [what: string, why: string][] = [
 
 export function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
+    <Document>
       <Page title="How we use your information">
         <Alert tone="warning">
           <strong>Draft, pending legal review.</strong> This page is not final and is not yet a legal notice.
@@ -48,7 +39,7 @@ export function PrivacyPage() {
         <Section title="Who can see it">
           <ul className="grid list-disc gap-2 pl-5">
             <li>The other person in a booking sees your name. Phone numbers are shown once the booking is confirmed.</li>
-            <li>A business sees the name and college of students who apply for its shifts.</li>
+            <li>A business sees the name and college of students who apply for its shifts. It sees the phone number of each student it confirms.</li>
             <li>Operations staff can see accounts, bookings, payments and identity documents to run the service. Opening a document is recorded.</li>
             <li>
               Other companies that process data for us: <Blank>SMS, hosting and other providers</Blank>
@@ -70,16 +61,9 @@ export function PrivacyPage() {
           </p>
         </Section>
         <Section title="Contact">
-          <p>
-            <Blank>contact address for privacy questions</Blank>
-          </p>
+          <Contact />
         </Section>
-        <p>
-          <Link to="/" className="inline-flex min-h-12 items-center underline underline-offset-4">
-            Back to KaamSathi
-          </Link>
-        </p>
       </Page>
-    </main>
+    </Document>
   );
 }

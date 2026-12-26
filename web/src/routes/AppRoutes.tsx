@@ -1,8 +1,10 @@
 import { Route, Routes } from "react-router";
 
 import { RequireRole, RequireSession, RoleHome } from "../auth/guards";
+import { PORTALS } from "../auth/home";
 import { NotFound } from "../components/NotFound";
 import { Shell } from "../components/Shell";
+import { ChooseSignInPage } from "../features/auth/ChooseSignInPage";
 import { SignInPage } from "../features/auth/SignInPage";
 import { JobPage } from "../features/business/JobPage";
 import { JobsPage } from "../features/business/JobsPage";
@@ -11,11 +13,25 @@ import { ShiftPage as BusinessShiftPage } from "../features/business/ShiftPage";
 import { ShiftsPage as BusinessShiftsPage } from "../features/business/ShiftsPage";
 import { BookServicePage } from "../features/customer/BookServicePage";
 import { ServicesPage } from "../features/customer/ServicesPage";
+import { ForBusinessesPage, ForCustomersPage, ForStudentsPage } from "../features/public/AudiencePages";
+import { HelpPage } from "../features/public/HelpPage";
+import { HomePage } from "../features/public/HomePage";
+import {
+  AboutPage,
+  ContactPage,
+  DeleteAccountPage,
+  HowItWorksPage,
+  PublicServicesPage,
+  SafetyPage,
+} from "../features/public/InfoPages";
+import { PrivacyPage } from "../features/public/PrivacyPage";
+import { Document } from "../features/public/parts";
+import { PublicLayout } from "../features/public/PublicLayout";
+import { TermsPage } from "../features/public/TermsPage";
 import { BookingPage } from "../features/shared/BookingPage";
 import { BookingsPage } from "../features/shared/BookingsPage";
 import { DisputesPage } from "../features/shared/DisputesPage";
 import { NotificationsPage } from "../features/shared/NotificationsPage";
-import { PrivacyPage } from "../features/shared/PrivacyPage";
 import { ProfilePage } from "../features/shared/ProfilePage";
 import { RatingsPage } from "../features/shared/RatingsPage";
 import { VerificationPage } from "../features/shared/VerificationPage";
@@ -29,11 +45,35 @@ import { ShiftsPage } from "../features/student/ShiftsPage";
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/sign-in" element={<SignInPage />} />
-      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route element={<PublicLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="/services" element={<PublicServicesPage />} />
+        <Route path="/for-customers" element={<ForCustomersPage />} />
+        <Route path="/for-students" element={<ForStudentsPage />} />
+        <Route path="/for-businesses" element={<ForBusinessesPage />} />
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="/safety" element={<SafetyPage />} />
+        <Route path="/help" element={<HelpPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/delete-account" element={<DeleteAccountPage />} />
+        <Route path="/sign-in" element={<ChooseSignInPage />} />
+        {PORTALS.map((role) => (
+          <Route key={role} path={`/${role}/sign-in`} element={<SignInPage key={role} role={role} />} />
+        ))}
+        <Route
+          path="*"
+          element={
+            <Document>
+              <NotFound />
+            </Document>
+          }
+        />
+      </Route>
       <Route element={<RequireSession />}>
         <Route element={<Shell />}>
-          <Route index element={<RoleHome />} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/disputes" element={<DisputesPage />} />
           <Route path="/profile" element={<ProfilePage />} />
@@ -72,7 +112,6 @@ export function AppRoutes() {
           <Route element={<RequireRole roles={["customer", "student"]} />}>
             <Route path="/ratings" element={<RatingsPage />} />
           </Route>
-          <Route path="*" element={<NotFound />} />
         </Route>
       </Route>
     </Routes>

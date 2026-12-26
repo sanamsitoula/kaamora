@@ -47,6 +47,10 @@ customHeaders:
   scripts cannot read. All requests that need a new token share one refresh, also across tabs.
 - `src/lib/time.ts`: all times are shown and typed in Nepal time (UTC+05:45), whatever the browser's zone.
 - `src/lib/money.ts`: typed rupees become integer paisa by handling digits, never decimals.
+- `src/features/public`: pages anyone can open. Fill in `company.ts` before launch; the terms and privacy
+  pages are drafts for a lawyer. `/delete-account` is the public page that Google Play asks for.
+- `src/features/auth`: `/sign-in` asks which account, then `/customer/sign-in`, `/student/sign-in` and
+  `/business/sign-in`. The account type decides what opens, not the page.
 - `src/features/<area>`: screens. Prices, pay and permissions always come from the API.
 
 Much of the plumbing (`src/api`, `src/auth`, most of `src/components` and `src/lib`) is copied in the

@@ -99,7 +99,7 @@ export function VerificationPage() {
   const isEditable = status.data?.status === "unsubmitted" || status.data?.status === "rejected";
 
   return (
-    <Page title="Verification" intro="Operations check who you are before you can work or hire here.">
+    <Page title="Verification" intro="Our team checks your documents before you can take work or post shifts.">
       <QueryView query={status}>{(kyc) => <StatusSummary kyc={kyc} />}</QueryView>
       <Section title="Your documents">
         <QueryView query={documents}>

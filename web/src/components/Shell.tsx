@@ -1,12 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 
 import { useApi } from "../api/hooks";
 import { toApiError, type ApiError } from "../api/errors";
 import type { Role } from "../api/types";
 import { useAuth, useUser } from "../auth/context";
-import { ErrorAlert } from "./Alert";
+import { wantedRole } from "../auth/home";
+import { Alert, ErrorAlert } from "./Alert";
+import { Brand } from "./Brand";
 import { Button } from "./Button";
+import { SkipLink, useMainFocus } from "./navigation";
 
 type NavItem = [to: string, label: string];
 
@@ -83,33 +86,22 @@ function SignOutButton() {
 /** Header, navigation and the current screen. */
 export function Shell() {
   const user = useUser();
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
+  const wanted = wantedRole(location.state);
   // Remembering where the menu was opened closes it on every navigation.
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const isMenuOpen = menuPath === pathname;
   const hasUnread = useHasUnread();
-  const main = useRef<HTMLElement>(null);
-  const lastPath = useRef(pathname);
-
-  useEffect(() => {
-    if (lastPath.current === pathname) return;
-    lastPath.current = pathname;
-    window.scrollTo(0, 0);
-    main.current?.focus({ preventScroll: true });
-  }, [pathname]);
+  const main = useMainFocus();
 
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only rounded-button bg-primary px-4 py-3 text-on-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10"
-      >
-        Skip to content
-      </a>
+      <SkipLink />
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl items-center gap-1 px-4 py-2 sm:gap-2">
-          <NavLink to="/" className="mr-auto flex min-h-12 items-center text-xl font-bold text-primary">
-            KaamSathi
+          <NavLink to="/" className="mr-auto flex min-h-12 items-center text-primary">
+            <Brand isCompact />
           </NavLink>
           <NavLink to="/notifications" className="flex min-h-12 items-center gap-2 rounded-button px-1 font-medium sm:px-3">
             Notifications
@@ -147,6 +139,14 @@ export function Shell() {
           <SignOutButton />
         </div>
         <main id="main" ref={main} tabIndex={-1} className="min-w-0 outline-none">
+          {wanted && wanted !== user.role && (
+            <div className="mb-6">
+              <Alert>
+                You are signed in with a {user.role} account. To use a {wanted} account, sign out and sign
+                in with another number.
+              </Alert>
+            </div>
+          )}
           <Outlet />
         </main>
       </div>

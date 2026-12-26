@@ -49,7 +49,7 @@ describe("profile", () => {
     const otherTab = new BroadcastChannel("kaamsathi-session-web");
     const heard = new Promise((resolve) => (otherTab.onmessage = ({ data }) => resolve(data)));
     await user.click(dialog.getByRole("button", { name: "Delete my account" }));
-    expect(await screen.findByLabelText("Mobile number")).toBeVisible();
+    expect(await screen.findByRole("heading", { name: "Which account is yours?" })).toBeVisible();
     expect(calls.find((call) => call.key === "POST /me/delete/")?.body).toEqual({ confirm: true });
     expect(await heard).toBe("signed-out");
     otherTab.close();

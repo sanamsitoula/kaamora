@@ -6,6 +6,7 @@ import { z } from "zod";
 import { request } from "../../api/request";
 import { useAuth } from "../../auth/context";
 import { Alert } from "../../components/Alert";
+import { BrandMark } from "../../components/Brand";
 import { Button } from "../../components/Button";
 import { TextField } from "../../components/fields";
 import { useDocumentTitle } from "../../components/layout";
@@ -44,12 +45,15 @@ export function SignInPage() {
   });
 
   return (
-    <main className="mx-auto grid min-h-dvh w-full max-w-md content-center gap-6 px-4 py-10">
-      <div>
-        <p className="text-3xl font-bold text-primary">KaamSathi</p>
-        <h1 className="text-xl font-bold">Operations sign-in</h1>
+    <main className="grid min-h-dvh md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div className="flex flex-col justify-between gap-8 bg-marigold px-4 py-6 text-on-marigold md:p-12">
+        <p className="flex items-center gap-2 text-xl font-bold">
+          <BrandMark isOnMarigold />
+          <span translate="no">KaamSathi</span>
+        </p>
+        <h1 className="text-4xl leading-none font-extrabold tracking-tight md:text-7xl">Operations sign-in</h1>
       </div>
-      <form noValidate onSubmit={submit} className="grid gap-4">
+      <form noValidate onSubmit={submit} className="mx-auto grid w-full max-w-md content-start gap-4 px-4 py-10 md:content-center">
         <TextField
           label="Mobile number"
           type="tel"

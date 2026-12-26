@@ -19,9 +19,11 @@ export async function sendCode(phone: string): Promise<SentCode> {
 }
 
 export function PhoneStep({
+  title,
   defaultPhone,
   onSent,
 }: {
+  title: string;
   defaultPhone: string;
   onSent: (sent: SentCode) => void;
 }) {
@@ -41,10 +43,13 @@ export function PhoneStep({
 
   return (
     <form noValidate onSubmit={submit} className="grid gap-4">
-      <h1 className="text-2xl font-bold">Sign in or create an account</h1>
+      <div>
+        <h1 className="text-3xl font-semibold">{title}</h1>
+        <p className="mt-1 text-ink-muted">New here? The same form creates your account.</p>
+      </div>
       <TextField
         label="Mobile number"
-        hint="A Nepali number, for example 9841234567. We send a 6-digit code by SMS."
+        hint="A Nepali number, for example 9841234567. We send a 6-digit code by SMS. There is no password."
         type="tel"
         autoComplete="tel"
         error={errors.phone?.message}

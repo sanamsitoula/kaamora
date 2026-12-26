@@ -59,6 +59,22 @@ twice; a failed refresh was hidden, so a paid payout could stay listed as "To pa
 Fixed in the API from the same review: signing out ends the whole session even while a token refresh is
 running, and messages about amounts are in rupees.
 
+## Public website and separate sign-in pages
+
+| Round | Reviewer | Result | Outcome |
+|---|---|---|---|
+| 1 | React reviewer, reading only | Block: 6 high, 5 medium, 8 low | all high and medium fixed; two low left open |
+| 2 | Accessibility reviewer, after the redesign, reading only | Not ready: 3 high, 2 medium, 5 low | all ten changed; not reviewed again |
+
+High: areas could stay on "Loading" for visitors; error text was invisible on coloured bands; three
+claims (who is checked, age limits, account deletion) promised more than the system does; the header
+could overflow on small phones. Left open: an unknown address under `/customer/` shows the public
+layout to signed-in people, and changing account type during sign-up needs a new code.
+
+Round 2, high: focus rings did not show on the main buttons on marigold or on the selected booking
+stage, and phones lost the Morning, Afternoon and Evening labels of the example week. Not yet checked:
+a screen reader, forced colours, 200% zoom, and the student and home pages at 320 px in a browser.
+
 ## CI/CD and deployment
 
 | Round | Reviewer | Result | Outcome |
@@ -67,7 +83,8 @@ running, and messages about amounts are in rupees.
 
 Fixed: backup scripts could not run in CI; Python dependencies are now locked with hashes and the base
 image is pinned; the health check works for load balancers; the hosting guide no longer suggests a
-service without persistent storage. The workflows and the Docker image have not run yet.
+service without persistent storage. All workflows except the deployment have since passed on GitHub, including
+the Docker image and the iOS build and tests.
 
 ## End-to-end run
 
