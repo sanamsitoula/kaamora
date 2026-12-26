@@ -1,0 +1,14 @@
+{
+  // AWS Amplify hosting for the admin app. VITE_API_URL is set at build time.
+  "name": "kaamsathi-admin",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "spa_fallback": "/index.html",
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}

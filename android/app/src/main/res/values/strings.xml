@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">KaamSathi</string>
+
+    <!-- General -->
+    <string name="back">Back</string>
+    <string name="go_back">Go back</string>
+    <string name="try_again">Try again</string>
+    <string name="loading">Loading</string>
+    <string name="load_more">Load more</string>
+    <string name="working">Working…</string>
+    <string name="details">Details</string>
+    <string name="status">Status</string>
+    <string name="address">Address</string>
+    <string name="area">Area</string>
+    <string name="date">Date</string>
+    <string name="choose_date">Choose a date</string>
+    <string name="choose_time">Choose a time</string>
+    <string name="set_date">Set date</string>
+    <string name="set_time">Set time</string>
+    <string name="required_field">This is needed</string>
+    <string name="when_title">When</string>
+    <string name="where_title">Where</string>
+    <string name="nothing_to_choose">There is nothing to choose from yet.</string>
+    <string name="no_app_for_link">No app on this phone can open that.</string>
+    <string name="no_name">No name given</string>
+    <plurals name="hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <string name="minutes">%1$d min</string>
+    <string name="time_range">%1$s to %2$s</string>
+
+    <!-- Errors, used when the server sends no message of its own -->
+    <string name="error_title">That did not work</string>
+    <string name="offline_title">You are offline</string>
+    <string name="error_network">KaamSathi cannot be reached. Check your internet connection and try again.</string>
+    <string name="error_timeout">The server took too long to answer. Try again.</string>
+    <string name="error_signed_out">Your session has ended. Sign in again.</string>
+    <string name="error_not_found">This is no longer available.</string>
+    <string name="error_rate_limited">Too many tries. Wait a little, then try again.</string>
+    <string name="error_server">Something went wrong on our side. Try again soon.</string>
+    <string name="error_busy">KaamSathi is busy right now. Try again in a moment.</string>
+    <string name="error_storage">This phone could not save your sign-in safely. Restart the phone and sign in again.</string>
+    <string name="error_unexpected">Something went wrong. Try again.</string>
+
+    <!-- Update -->
+    <string name="update_title">Update KaamSathi</string>
+    <string name="update_body">This version no longer works. Install the latest version to carry on.</string>
+    <string name="update_action">Open the store</string>
+
+    <!-- Signing in -->
+    <string name="sign_in_title">Sign in</string>
+    <string name="sign_in_body">We will send a code to your phone.</string>
+    <string name="phone_label">Mobile number</string>
+    <string name="phone_hint">For example 9841234567</string>
+    <string name="send_code">Send code</string>
+    <string name="code_title">Enter your code</string>
+    <string name="code_body">We sent a 6-digit code to %1$s.</string>
+    <string name="code_label">6-digit code</string>
+    <string name="debug_code">Test server code: %1$s</string>
+    <string name="sign_in">Sign in</string>
+    <string name="send_new_code">Send new code</string>
+    <string name="change_phone">Change number</string>
+    <string name="sign_up_title">Create your account</string>
+    <string name="sign_up_body">This number is new to KaamSathi. How will you use it?</string>
+    <string name="role_customer">I need help</string>
+    <string name="role_customer_body">Book a student for work at your place.</string>
+    <string name="role_student">I am a student</string>
+    <string name="role_student_body">Find gigs and shifts, and get paid.</string>
+    <string name="full_name">Full name</string>
+    <string name="create_account">Create account</string>
+    <string name="business_hint">Do you run a business? Sign up on the KaamSathi website instead.</string>
+    <string name="session_expired">You were signed out. Sign in again to carry on.</string>
+    <string name="account_deleted">Your account has been deleted.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="business_title">Use the website</string>
+    <string name="business_body">Business accounts work on the KaamSathi website. Sign in there to post shifts and approve students.</string>
+
+    <!-- Tabs -->
+    <string name="tab_services">Book</string>
+    <string name="tab_bookings">Bookings</string>
+    <string name="tab_account">Account</string>
+    <string name="tab_gigs">Gigs</string>
+    <string name="tab_shifts">Shifts</string>
+    <string name="tab_earnings">Earnings</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Status -->
+    <string name="status_requested">Finding a student</string>
+    <string name="status_assigned">Waiting for student</string>
+    <string name="status_offered">Offered to you</string>
+    <string name="status_accepted">Confirmed</string>
+    <string name="status_in_progress">In progress</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_unknown">Status not known</string>
+    <string name="application_applied">Waiting for the business</string>
+    <string name="application_checked_out">Checked out</string>
+    <string name="application_rejected">Not selected</string>
+    <string name="application_withdrawn">Withdrawn</string>
+    <string name="application_no_show">Marked as no-show</string>
+
+    <!-- Booking a service -->
+    <string name="services_title">What do you need?</string>
+    <string name="services_empty">No services yet</string>
+    <string name="services_empty_body">Services will show here once they open in your city.</string>
+    <string name="service_rate">%1$s an hour, at least %2$s</string>
+    <string name="new_booking">New booking</string>
+    <string name="home_visit_note">This work is at a home, so the student will be 18 or older.</string>
+    <string name="how_long">How long?</string>
+    <string name="less_time">30 minutes less</string>
+    <string name="more_time">30 minutes more</string>
+    <string name="loading_price">Getting the price</string>
+    <string name="price_total">Price: %1$s</string>
+    <string name="start_time_nepal">Start time (Nepal time)</string>
+    <string name="notes_optional">Notes for the student (optional)</string>
+    <string name="see_bookings">See my bookings</string>
+    <string name="request_booking">Request booking</string>
+    <string name="zones_empty">No areas open yet</string>
+    <string name="zones_empty_body">Bookings start once an area near you opens.</string>
+
+    <!-- Bookings and gigs -->
+    <string name="bookings_title">Your bookings</string>
+    <string name="bookings_empty">No bookings yet</string>
+    <string name="bookings_empty_body">Choose a service under Book to make your first one.</string>
+    <string name="booking_title">Booking</string>
+    <string name="gig_title">Gig</string>
+    <string name="length">Length</string>
+    <string name="notes">Notes</string>
+    <string name="price">Price</string>
+    <string name="amount_due">Amount due</string>
+    <string name="payment_received">Paid so far</string>
+    <string name="payment_none">Nothing yet</string>
+    <string name="you_earn">You earn</string>
+    <string name="address_after_accept">You will see the full address after you accept.</string>
+    <string name="customer">Customer</string>
+    <string name="student">Student</string>
+    <string name="call_number">Call %1$s</string>
+    <string name="timeline">What has happened</string>
+    <string name="cancel_booking">Cancel booking</string>
+    <string name="cancel_title">Cancel this booking?</string>
+    <string name="cancel_body">This cannot be undone. You can make a new booking at any time.</string>
+    <string name="too_late_to_cancel">The start time has passed, so this can no longer be cancelled. If something is wrong, report a problem below.</string>
+    <string name="reason_optional">Reason (optional)</string>
+    <string name="accept_gig">Accept gig</string>
+    <string name="decline_gig">Decline gig</string>
+    <string name="decline_title">Decline this gig?</string>
+    <string name="decline_body">It will be offered to another student.</string>
+    <string name="check_in">Check in</string>
+    <string name="check_out">Check out</string>
+    <string name="check_out_title">Finished work?</string>
+    <string name="check_out_body">Check out only when the work is done. This cannot be undone.</string>
+    <string name="rate_student">Rate the student</string>
+    <string name="rate_customer">Rate the customer</string>
+    <string name="rate_title">How did it go?</string>
+    <string name="rate_body">Choose from 1 to 5 stars. A rating cannot be changed later.</string>
+    <plurals name="stars">
+        <item quantity="one">%d star</item>
+        <item quantity="other">%d stars</item>
+    </plurals>
+    <string name="rating_of_five">%1$d of 5 stars</string>
+    <string name="comment_optional">Comment (optional)</string>
+    <string name="send_rating">Send rating</string>
+    <string name="already_rated">You have rated this. Thank you.</string>
+    <string name="problem_title">Something wrong?</string>
+    <string name="report_problem">Report a problem</string>
+    <string name="dispute_body">Our team will read this and contact you. Payment to the student waits until it is settled.</string>
+    <string name="dispute_label">What went wrong?</string>
+    <string name="send_report">Send report</string>
+    <string name="dispute_open">Your report, being looked at</string>
+    <string name="dispute_resolved">Your report, settled</string>
+    <string name="dispute_answer">Our answer</string>
+
+    <string name="gigs_title">Your gigs</string>
+    <string name="gigs_offered">Offered</string>
+    <string name="gigs_offered_empty">No offers right now</string>
+    <string name="gigs_offered_empty_body">When a customer needs you, the gig shows here for you to accept.</string>
+    <string name="gigs_upcoming">Upcoming</string>
+    <string name="gigs_upcoming_empty">Nothing planned</string>
+    <string name="gigs_upcoming_empty_body">Gigs you accept show here.</string>
+    <string name="gigs_past">Past</string>
+    <string name="gigs_past_empty">No past gigs</string>
+    <string name="gigs_past_empty_body">Finished and cancelled gigs show here.</string>
+
+    <!-- Shifts -->
+    <string name="shifts_title">Shifts</string>
+    <string name="shifts_find">Find shifts</string>
+    <string name="shifts_mine">My applications</string>
+    <string name="shifts_empty">No open shifts</string>
+    <string name="shifts_empty_body">New shifts from businesses show here. Check again later.</string>
+    <string name="all_areas">All areas</string>
+    <string name="per_hour">%1$s an hour</string>
+    <string name="places_filled">Places filled: %1$d of %2$d</string>
+    <string name="shift_title">Shift</string>
+    <string name="business">Business</string>
+    <string name="address_after_approval">You will see the full address once the business approves you.</string>
+    <string name="apply_for_shift">Apply for shift</string>
+    <string name="applied_note">You have applied. The business will decide, and you can follow it under My applications.</string>
+    <string name="applications_empty">No applications yet</string>
+    <string name="applications_empty_body">Shifts you apply for show here.</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="withdraw_title">Withdraw from this shift?</string>
+    <string name="withdraw_body">Your place goes to someone else.</string>
+
+    <!-- Earnings -->
+    <string name="earnings_title">Earnings</string>
+    <string name="earnings_empty">No earnings yet</string>
+    <string name="earnings_empty_body">What you earn shows here after you finish work.</string>
+    <string name="payout_pending">Waiting to be paid</string>
+    <string name="payout_paid">Paid</string>
+    <string name="payout_paid_on">Paid %1$s</string>
+    <string name="payout_void">Will not be paid</string>
+    <string name="method_cash">Cash</string>
+    <string name="method_bank">Bank transfer</string>
+    <string name="method_esewa" translatable="false">eSewa</string>
+    <string name="method_khalti" translatable="false">Khalti</string>
+
+    <!-- Account and profile -->
+    <string name="account_title">Account</string>
+    <string name="profile_title">Profile</string>
+    <string name="your_details">Your details</string>
+    <string name="change_name">Change name</string>
+    <string name="change_name_body">Use your real name, as on your ID.</string>
+    <string name="save_name">Save name</string>
+    <string name="usual_place">Your usual place</string>
+    <string name="save_place">Save place</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sign_out_title">Sign out?</string>
+    <string name="sign_out_body">You will need a new code to sign in again.</string>
+    <string name="delete_account">Delete account</string>
+    <string name="delete_account_title">Delete your account?</string>
+    <string name="delete_account_body">This removes your personal details and signs you out everywhere. It cannot be undone. You must finish open work, payments and reports first.</string>
+    <string name="delete_account_confirm">Delete for good</string>
+    <string name="about_you">About you</string>
+    <string name="about_you_empty">Add your college, skills and areas</string>
+    <string name="verify_to_work">You need to be verified before you can take work.</string>
+    <string name="date_of_birth">Date of birth</string>
+    <string name="college">College</string>
+    <string name="bio">About you, for customers (optional)</string>
+    <string name="skills">What can you do?</string>
+    <string name="areas">Where can you work?</string>
+    <string name="save_profile">Save profile</string>
+    <string name="identity_locked">Your date of birth and college were sent for verification, so they cannot be changed.</string>
+    <string name="availability_title">Availability</string>
+    <string name="availability_detail">The hours you can work each week</string>
+    <string name="availability_body">Add the hours you are usually free, in Nepal time. We use them to offer you gigs.</string>
+    <string name="availability_empty">No hours added</string>
+    <string name="availability_empty_body">Add your first free time below.</string>
+    <string name="add_time">Add free time</string>
+    <string name="add_this_time">Add this time</string>
+    <string name="day">Day</string>
+    <string name="from">From</string>
+    <string name="until">Until</string>
+    <string name="delete_slot">Delete %1$s, %2$s</string>
+
+    <!-- Verification -->
+    <string name="verification_title">Verification</string>
+    <string name="verification_unsubmitted">Not sent yet</string>
+    <string name="verification_pending">Being checked</string>
+    <string name="verification_approved">Verified</string>
+    <string name="verification_rejected">Needs changes</string>
+    <string name="kyc_unsubmitted_body">Add your citizenship and student ID. Fill in your date of birth and college under About you, then send everything for review.</string>
+    <string name="kyc_pending_body">We are checking your documents. We will tell you when it is done.</string>
+    <string name="kyc_approved_body">You are verified and can take work.</string>
+    <string name="kyc_rejected_body">Fix what the reviewer asks for, then send it again.</string>
+    <string name="reviewer_note">Reviewer: %1$s</string>
+    <string name="sent">Sent</string>
+    <string name="documents">Your documents</string>
+    <string name="documents_empty">No documents added yet.</string>
+    <string name="delete_document">Delete %1$s</string>
+    <string name="add_document">Add a document</string>
+    <string name="document_type">Type of document</string>
+    <string name="doc_citizenship">Citizenship</string>
+    <string name="doc_student_id">Student ID</string>
+    <string name="doc_photo">Photo of you</string>
+    <string name="doc_other">Other document</string>
+    <string name="choose_photo">Choose photo</string>
+    <string name="choose_file">Browse files</string>
+    <string name="upload_limits">Photos only, up to 5 MB. Only our review team can see them.</string>
+    <string name="send_for_review">Send for review</string>
+    <string name="file_too_large">That photo is too large. Choose a smaller one.</string>
+    <string name="file_wrong_type">Choose a JPEG or PNG photo.</string>
+    <string name="file_unreadable">That photo could not be opened. Choose it again.</string>
+
+    <!-- Notifications -->
+    <string name="notifications">Notifications</string>
+    <string name="notifications_empty">No notifications</string>
+    <string name="notifications_empty_body">News about your work shows here.</string>
+    <string name="mark_all_read">Mark all read</string>
+    <string name="unread">New</string>
+</resources>

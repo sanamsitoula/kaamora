@@ -1,0 +1,168 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Never cancel main: its run is what publishes and deploys.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+# Actions are pinned to commits, so a moved tag cannot change what runs here.
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: kaamsathi
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: kaamsathi
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kaamsathi" --health-interval 5s --health-retries 10
+    env:
+      DEBUG: "true"
+      SECRET_KEY: ci-only-value-that-protects-nothing-000000000000000000
+      DATABASE_URL: postgres://kaamsathi:ci-only@localhost:5432/kaamsathi
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install --require-hashes -r requirements-dev.txt
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Security lint
+        run: bandit -q -r apps config
+      - name: Known vulnerabilities
+        # CVE-2026-137940 is in Pillow's ImageMath, which this project never uses,
+        # and has no fixed release yet. Remove the exception once one exists.
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
+      - name: Migrations match the models
+        run: python manage.py makemigrations --check --dry-run
+      - name: docs/openapi.yaml matches the code
+        run: |
+          python manage.py spectacular --validate --fail-on-warn --file /tmp/openapi.yaml
+          diff --strip-trailing-cr ../docs/openapi.yaml /tmp/openapi.yaml
+      - name: Tests
+        run: pytest -n auto --cov --cov-fail-under=80
+      - name: Backup and restore
+        run: |
+          python manage.py migrate -v 0
+          python manage.py createcachetable
+          python manage.py seed_demo > /dev/null
+          docker run --rm --network host -v "$GITHUB_WORKSPACE:/repo" -e DATABASE_URL \
+            -e BACKUP_DIR=/tmp/backups postgres:17 \
+            bash -ec 'folder="$(bash /repo/scripts/backup.sh)"; bash /repo/scripts/test_restore.sh "$folder"'
+
+  backend-image:
+    needs: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: backend
+          load: true
+          tags: kaamsathi-api:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Production settings are accepted
+        run: |
+          docker run --rm \
+            -e SECRET_KEY="$(openssl rand -hex 40)" -e ALLOWED_HOSTS=api.example.com \
+            -e DATABASE_URL=postgres://u:p@localhost/x -e REDIS_URL=redis://localhost \
+            -e NUM_PROXIES=1 -e SMS_BACKEND=ci.PlaceholderBackend \
+            kaamsathi-api:ci python manage.py check --deploy --fail-level WARNING
+      - name: Sign in to the registry
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish, tagged by commit so a rollback is one tag away
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-api"
+          docker tag kaamsathi-api:ci "$image:$GITHUB_SHA"
+          docker tag kaamsathi-api:ci "$image:main"
+          docker push "$image:$GITHUB_SHA"
+          docker push "$image:main"
+
+  frontend:
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [web, admin]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    env:
+      VITE_API_URL: https://api.example.com/api/v1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: ${{ matrix.app }}/package-lock.json
+      - run: npm ci
+      - name: API types match docs/openapi.yaml
+        run: npm run gen:api && git diff --exit-code -- src
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      # Also verifies the checksum of the Gradle wrapper jar.
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - run: chmod +x gradlew && ./gradlew assembleDebug testDebugUnitTest lintDebug assembleRelease
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kaamsathi-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 14

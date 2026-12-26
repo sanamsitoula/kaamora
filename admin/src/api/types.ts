@@ -1,0 +1,32 @@
+import type { components } from "./schema";
+
+type Schemas = components["schemas"];
+
+export type Applicant = Schemas["Applicant"];
+export type ApplicationStatus = Schemas["ApplicationStatusEnum"];
+export type Booking = Schemas["Booking"];
+export type BookingEvent = Schemas["BookingEvent"];
+export type BookingStatus = Schemas["BookingStatusEnum"];
+export type BusinessShift = Schemas["BusinessShift"];
+export type Category = Schemas["Category"];
+export type DocType = Schemas["DocTypeEnum"];
+export type KycDocument = Schemas["KycDocument"];
+export type Role = Schemas["RoleEnum"];
+export type Service = Schemas["Service"];
+export type Session = Schemas["Session"];
+export type ShiftStatus = Schemas["ShiftStatusEnum"];
+export type Zone = Schemas["Zone"];
+export type User = Schemas["User"];
+export type VerificationStatus = Schemas["VerificationStatusEnum"];
+export type Candidate = Schemas["Candidate"];
+export type OpsDispute = Schemas["OpsDispute"];
+export type OpsKyc = Schemas["OpsKyc"];
+export type OpsPayout = Schemas["OpsPayout"];
+export type OpsUser = Schemas["OpsUser"];
+export type Payment = Schemas["Payment"];
+export type PlatformConfig = Schemas["PlatformConfig"];
+export type Reconciliation = Schemas["Reconciliation"];
+export type AuditLog = Schemas["AuditLog"];
+export type PaymentMethod = Schemas["PaymentMethodEnum"];
+export type PayoutStatus = Schemas["PayoutStatusEnum"];
+export type DisputeStatus = Schemas["DisputeStatusEnum"];

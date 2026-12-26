@@ -1,0 +1,9 @@
+.env
+.env.*
+.venv
+__pycache__
+.*_cache
+.coverage
+private_media
+staticfiles
+tests

@@ -1,0 +1,63 @@
+# Deploys the web and admin apps to AWS Amplify after CI passes on main.
+#
+# Does nothing until these repository variables exist (Settings > Variables):
+#   AWS_DEPLOY_ROLE_ARN  IAM role that trusts this repository through GitHub OIDC
+#   AWS_REGION           for example ap-south-1
+#   VITE_API_URL         public HTTPS address of the API, ending in /api/v1
+# Protect the "production" environment with a required reviewer to approve each release.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  amplify:
+    # Only for pushes to main in this repository, never for pull request code.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      vars.AWS_DEPLOY_ROLE_ARN != ''
+    strategy:
+      matrix:
+        app: [web, admin]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      # Build before AWS credentials exist, so no dependency script can reach them.
+      - run: npm ci && npm run build
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+      - name: Install the latest AWS CLI (the runner's own may lack amplifygen3)
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -sSfo awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+          unzip -q awscliv2.zip && sudo ./aws/install --update
+          aws amplifygen3 help > /dev/null
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: aws amplifygen3 deploy --env production --prebuilt

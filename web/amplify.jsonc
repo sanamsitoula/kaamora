@@ -1,0 +1,14 @@
+{
+  // AWS Amplify hosting for the web app. VITE_API_URL is set at build time.
+  "name": "kaamsathi-web",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "spa_fallback": "/index.html",
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}

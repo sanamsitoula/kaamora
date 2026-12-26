@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* The tokens in docs/DESIGN.md. Change a colour here and nowhere else. */
+:root {
+  color-scheme: light dark;
+  --ks-background: #f5f7f6;
+  --ks-surface: #ffffff;
+  --ks-ink: #17211d;
+  --ks-ink-muted: #56635d;
+  --ks-line: #d5ddd9;
+  --ks-control: #7b8a83;
+  --ks-primary: #0f6b4f;
+  --ks-on-primary: #ffffff;
+  --ks-info: #2b5c9e;
+  --ks-danger: #b3322b;
+  --ks-on-danger: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ks-background: #101513;
+    --ks-surface: #1a211e;
+    --ks-ink: #eaf0ed;
+    --ks-ink-muted: #a3b0aa;
+    --ks-line: #33403a;
+    --ks-control: #75857d;
+    --ks-primary: #5cc9a2;
+    --ks-on-primary: #08261c;
+    --ks-info: #8db7ee;
+    --ks-danger: #f0938c;
+    --ks-on-danger: #2b0b09;
+  }
+}
+
+@theme inline {
+  --font-sans: "Mukta", system-ui, sans-serif;
+  --color-background: var(--ks-background);
+  --color-surface: var(--ks-surface);
+  --color-ink: var(--ks-ink);
+  --color-ink-muted: var(--ks-ink-muted);
+  --color-line: var(--ks-line);
+  --color-control: var(--ks-control);
+  --color-primary: var(--ks-primary);
+  --color-on-primary: var(--ks-on-primary);
+  --color-marigold: #f2b22e;
+  --color-on-marigold: #17211d;
+  --color-info: var(--ks-info);
+  --color-danger: var(--ks-danger);
+  --color-on-danger: var(--ks-on-danger);
+  --radius-ticket: 10px;
+  --radius-button: 8px;
+}
+
+@layer base {
+  body {
+    background: var(--ks-background);
+    color: var(--ks-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ks-info);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  dialog::backdrop {
+    background: rgb(16 21 19 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

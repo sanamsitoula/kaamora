@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The work ticket: marigold stub, perforation, and a body with a tick. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F2B22E"
+        android:pathData="M29,38h14v32h-14a4,4 0,0 1,-4 -4v-24a4,4 0,0 1,4 -4z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46,38h33a4,4 0,0 1,4 4v24a4,4 0,0 1,-4 4h-33z" />
+    <path
+        android:pathData="M56,54l6,6l12,-12"
+        android:strokeWidth="5"
+        android:strokeColor="#0F6B4F"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

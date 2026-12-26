@@ -1,0 +1,77 @@
+name: iOS
+
+on:
+  push:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show the Xcode version (16 or later is needed)
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate the project
+        run: xcodegen generate
+
+      - name: Pick an available iPhone simulator
+        run: |
+          export SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          UDID=$(xcrun simctl list devices available --json | python3 -c "
+          import json, os, sys
+          devices = json.load(sys.stdin)['devices']
+          def version(key):
+              return [int(part) for part in key.split('.iOS-')[1].split('-')]
+          # A runner can hold runtimes newer than the selected Xcode, which it cannot use.
+          sdk = [int(part) for part in os.environ['SDK'].split('.')[:2]]
+          runtimes = sorted(
+              (key for key in devices if '.iOS-' in key and version(key)[:2] <= sdk),
+              key=version,
+          )
+          phones = [d for r in runtimes for d in devices[r] if d['name'].startswith('iPhone')]
+          print(phones[-1]['udid'])
+          ")
+          echo "SIMULATOR_ID=$UDID" >> "$GITHUB_ENV"
+
+      - name: Build and test (Debug)
+        run: |
+          xcodebuild test \
+            -project KaamSathi.xcodeproj \
+            -scheme KaamSathi \
+            -destination "id=$SIMULATOR_ID" \
+            -resultBundlePath build/Tests.xcresult \
+            CODE_SIGN_IDENTITY=- \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Build for release without signing
+        run: |
+          xcodebuild build \
+            -project KaamSathi.xcodeproj \
+            -scheme KaamSathi \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Keep the test results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-test-results
+          path: ios/build/Tests.xcresult

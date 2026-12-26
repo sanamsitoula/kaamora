@@ -1,0 +1,6 @@
+// Release build: HTTPS only. The app refuses to start with any other address.
+//
+// Set your real API address before you archive. Keep the $() between the slashes, because
+// "//" starts a comment in an xcconfig file. The address must end with a slash.
+API_BASE_URL = https:/$()/api.kaamsathi.example/api/v1/
+

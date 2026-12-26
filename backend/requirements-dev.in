@@ -1,0 +1,8 @@
+-r requirements.in
+pytest
+pytest-django
+pytest-cov
+pytest-xdist
+bandit
+pip-audit
+ruff

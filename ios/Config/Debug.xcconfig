@@ -1,0 +1,8 @@
+// Debug build: talks to a development server.
+//
+// "//" starts a comment in an xcconfig file, even inside a URL. $() expands to nothing and
+// keeps the two slashes apart. The address must end with a slash.
+API_BASE_URL = http:/$()/localhost:8000/api/v1/
+
+// Optional and not in git. Set API_BASE_URL there to use another machine.
+#include? "Local.xcconfig"

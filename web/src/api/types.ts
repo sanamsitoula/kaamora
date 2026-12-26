@@ -1,0 +1,33 @@
+import type { components } from "./schema";
+
+type Schemas = components["schemas"];
+
+export type Applicant = Schemas["Applicant"];
+export type Application = Schemas["Application"];
+export type ApplicationStatus = Schemas["ApplicationStatusEnum"];
+export type Availability = Schemas["Availability"];
+export type Booking = Schemas["Booking"];
+export type BookingEvent = Schemas["BookingEvent"];
+export type BookingStatus = Schemas["BookingStatusEnum"];
+export type BusinessProfile = Schemas["BusinessProfile"];
+export type BusinessShift = Schemas["BusinessShift"];
+export type Category = Schemas["Category"];
+export type CustomerProfile = Schemas["CustomerProfile"];
+export type Dispute = Schemas["Dispute"];
+export type DocType = Schemas["DocTypeEnum"];
+export type Job = Schemas["Job"];
+export type KycDocument = Schemas["KycDocument"];
+export type KycStatus = Schemas["KycStatus"];
+export type Notification = Schemas["Notification"];
+export type Payout = Schemas["Payout"];
+export type Review = Schemas["Review"];
+export type Role = Schemas["RoleEnum"];
+export type SelfServiceRole = Schemas["SelfServiceRoleEnum"];
+export type Service = Schemas["Service"];
+export type Session = Schemas["Session"];
+export type Shift = Schemas["Shift"];
+export type ShiftStatus = Schemas["ShiftStatusEnum"];
+export type StudentProfile = Schemas["StudentProfile"];
+export type Zone = Schemas["Zone"];
+export type User = Schemas["User"];
+export type VerificationStatus = Schemas["VerificationStatusEnum"];
