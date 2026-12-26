@@ -1,4 +1,5 @@
 import Foundation
+@testable import KaamSathi
 
 /// JSON shaped like docs/openapi.yaml.
 enum Samples {
