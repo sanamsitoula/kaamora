@@ -61,7 +61,10 @@ jobs:
           python manage.py spectacular --validate --fail-on-warn --file /tmp/openapi.yaml
           diff --strip-trailing-cr ../docs/openapi.yaml /tmp/openapi.yaml
       - name: Tests
-        run: pytest -n auto --cov --cov-fail-under=80
+        run: pytest -n auto --cov --cov-fail-under=80 --junitxml=/tmp/tests.xml
+      - name: Show failed tests
+        if: failure()
+        run: test ! -f /tmp/tests.xml || python ../scripts/report_test_failures.py /tmp/tests.xml
       - name: Backup and restore
         run: |
           python manage.py migrate -v 0
