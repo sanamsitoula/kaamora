@@ -20,9 +20,11 @@ def approved(shift, student, business):
 
 def rewind(shift, hours=5):
     """Move a shift into the past, along with any attendance."""
+    # One reading of the clock: two would add microseconds, which round up to a paid minute.
+    now = timezone.now()
     Shift.objects.filter(pk=shift["id"]).update(
-        starts_at=timezone.now() - timedelta(hours=hours),
-        ends_at=timezone.now() - timedelta(hours=hours - 4),
+        starts_at=now - timedelta(hours=hours),
+        ends_at=now - timedelta(hours=hours - 4),
     )
 
 
