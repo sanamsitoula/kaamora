@@ -2,7 +2,7 @@
 # accepts compileSdk 36. Later AndroidX and OkHttp releases ask for compileSdk 37.
 [versions]
 agp = "9.0.1"
-kotlin = "2.3.21"
+kotlin = "2.5.0"
 composeBom = "2026.06.01"
 activity = "1.13.0"
 core = "1.18.0"
